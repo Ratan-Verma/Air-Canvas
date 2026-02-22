@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air Canvas Interactive</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <video id="webcam"></video>
+  <canvas id="main-canvas"></canvas>
+
+  <div id="ui-layer">
+    <div id="loading">Initializing Camera & AI Model...</div>
+
+    <div class="instructions panel">
+      <h2>Controls</h2>
+      <div class="control-row"><kbd>Shift</kbd> <span>Hold to Draw</span></div>
+      <div class="control-row"><kbd>Space</kbd> <span>Clear Screen</span></div>
+      <div class="control-row"><kbd>S</kbd> <span>Save Image</span></div>
+
+      <div class="divider"></div>
+
+      <h3>Colors</h3>
+      <div class="control-row"><kbd>1-4</kbd> <span>Change Color</span></div>
+
+      <h3>Brush Size</h3>
+      <div class="control-row"><kbd>↑/↓</kbd> <span>Change Width</span></div>
+    </div>
+
+    <div class="status panel">
+      <div class="status-item">
+        <span>Color:</span>
+        <div id="color-indicator" class="color-circle"></div>
+      </div>
+      <div class="status-item">
+        <span>Size:</span>
+        <span id="size-indicator" class="badge">6px</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
